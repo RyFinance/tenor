@@ -309,12 +309,14 @@ function atTop(el) {                 // nothing under the pointer is scrolled do
   for (; el && el !== document.body; el = el.parentElement) if (el.scrollTop > 0) return false;
   return true;
 }
+const PULL = 520;                    // pixels of continuous two-finger pull, at the top, to open the palette
+
 function wireGestures() {
   let accX = 0, lastX = 0, cool = 0, pull = 0, topAt = 0, lastY = 0;
   const hint = $("pull");
   const setPull = v => {
     pull = v;
-    const t = Math.min(1, v / 180);
+    const t = Math.min(1, v / PULL);
     hint.style.opacity = t > 0.08 ? String(t) : "0";
     hint.style.transform = `translate(-50%, ${-50 + 50 * t}px)`;
   };
@@ -330,11 +332,14 @@ function wireGestures() {
       if (now > cool && Math.abs(accX) > 150) { cool = now + 650; step(accX > 0 ? 1 : -1); accX = 0; }
       return;
     }
-    if (e.deltaY < 0 && e.target.closest?.("#main") && atTop(e.target)) {   // pulling down at the top: the command palette
-      if (now - lastY > 400) { topAt = now; setPull(0); }
+    // Pulling down at the top opens the command palette. Deliberately stiff: the page must already be resting at the
+    // top (so the momentum of scrolling up never counts), a pause in the gesture starts over, each event counts for at
+    // most 25px (momentum spikes don't jump it), and it takes a long, continuous pull to fire.
+    if (e.deltaY < 0 && e.target.closest?.("#main") && atTop(e.target)) {
+      if (now - lastY > 180) { topAt = now; setPull(0); }
       lastY = now;
-      if (now - topAt > 220) setPull(pull - e.deltaY);
-      if (pull > 180) { setPull(0); openPal(); }
+      if (now - topAt > 450) setPull(pull + Math.min(25, -e.deltaY));
+      if (pull > PULL) { setPull(0); cool = now + 1200; openPal(); }
     } else if (pull) setPull(0);
   }, { passive: true });
   let tx = 0, ty = 0;
