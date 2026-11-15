@@ -1,0 +1,32 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="../style.css">
+<body style="overflow:auto;height:auto">
+<div class="bar"><div class="sub" id="sub"></div><div class="bar-r" id="bar"></div></div>
+<div class="main" style="height:820px"><div class="page fill" id="root"></div></div>
+<div id="toast" hidden></div>
+<script type="module">
+import { S, refreshState, f, select, contract, chain, on } from "../js/core.js";
+import { table, chips, field, selectBox, btn, kv, panel, bind, heat, clabel, sep, parseNum, csv } from "../js/ui.js";
+await refreshState();
+const root = document.getElementById("root"), sub = document.getElementById("sub");
+let side = "all", minEdge = 0, clicks = [];
+root.innerHTML = panel({ title: "Summary", sub: "ui kit check", flush: true, body: `<div id="kv"></div>` }) +
+  `<section class="pnl grow"><div class="ph"><h3>Screener sample</h3><span class="s" id="n"></span><div class="r">${btn("csv", "CSV")}</div></div><div id="tbl"></div></section>`;
+function drawBar() {
+  sub.innerHTML = chips("side", [{ v: "all", label: "All" }, { v: "C", label: "Calls" }, { v: "P", label: "Puts", sub: "x" }], side, { label: "Type" }) + sep() + field("edge", minEdge, { label: "Min edge", suf: "%" }) + selectBox("s", ["a", "b"], "b", { label: "Pick" });
+}
+function draw() {
+  const rows = S.latest.screener.filter(r => (side === "all" || r.cp === side) && r.edge_pct * 100 >= minEdge);
+  document.getElementById("kv").innerHTML = kv([{ k: "Rows", v: f.int(rows.length) }, { k: "Best edge", v: f.spct(Math.max(...rows.map(r => r.edge_pct))), cls: "up", sub: "at the ask" }, { k: "Rate", v: f.pct(S.latest.rate, 2) }]);
+  document.getElementById("n").textContent = rows.length + " rows";
+  window.T = table(document.getElementById("tbl"), { id: "dev", rows, sel: S.sel?.key, sort: { k: "edge_pct", dir: -1 }, limit: 50,
+    cols: [{ k: "ticker", label: "Contract", l: true, fmt: (v, r) => clabel(r) }, { k: "dte", label: "DTE" }, { k: "bid", label: "Bid", fmt: v => f.px(v) }, { k: "ask", label: "Ask", fmt: v => f.px(v) },
+      { k: "edge_pct", label: "Edge", fmt: v => f.spct(v), cls: v => f.cls(v), heat: v => heat(v, -0.1, 0.1, { mid: 0 }) }, { k: "iv_ask", label: "IV ask", fmt: v => f.iv(v), heat: v => heat(v, 0.1, 0.8) }, { k: "oi", label: "OI", fmt: v => f.compact(v) }],
+    onRow: r => { clicks.push(r.key); select(r); } });
+}
+bind(sub, { "chip:side": v => { side = v; drawBar(); draw(); }, "input:edge": v => { minEdge = parseNum(v) ?? 0; draw(); } });
+bind(root, { "act:csv": () => clicks.push("csv") });
+on("sel", () => window.T.setSel(S.sel?.key));
+drawBar(); draw();
+window.dev = { clicks, S, f, chain, contract };
+window.__tenorReady = true;
+</script>

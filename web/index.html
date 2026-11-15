@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tenor</title>
+<meta name="description" content="Options desk: every chain fitted to its own volatility smile, ranked hourly, scored weekly.">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="css/charts.css">
+</head>
+<body>
+<script>try{if(localStorage.getItem("tn_theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}if(location.search.indexOf("app=1")>=0)document.documentElement.classList.add("in-app")</script>
+<div class="term">
+  <header class="hdr">
+    <div class="brand" title="Back to the monitor"><b>Tenor</b><span>Options desk · delayed quotes</span></div>
+    <nav class="tabs" id="tabs" aria-label="Pages"></nav>
+    <div class="hdr-r">
+      <button class="hbtn" id="refresh" title="Download fresh chains now (R)">Refresh</button>
+      <button class="hbtn icon" id="help" title="Keys and method (?)">?</button>
+      <button class="hbtn icon" id="theme" title="Light or dark (T)">☀</button>
+    </div>
+  </header>
+  <div class="bar">
+    <div class="cmd"><span class="cmd-k">›</span><input id="cmd" spellcheck="false" autocomplete="off" placeholder="Ticker or command   /" aria-label="Command"></div>
+    <div class="sub" id="sub"></div>
+    <div class="bar-r" id="bar-r"></div>
+  </div>
+  <aside class="side" id="side" aria-label="Watchlist"></aside>
+  <main class="main" id="main"></main>
+  <aside class="ticket" id="ticket" aria-label="Contract ticket"></aside>
+  <footer class="foot" id="foot"></footer>
+</div>
+<div class="pal-bg" id="pal" hidden><div class="pal"><input id="pal-in" spellcheck="false" autocomplete="off" placeholder="Jump to a page or a ticker, or run an action"><div id="pal-list"></div></div></div>
+<div class="pull" id="pull">Pull for commands</div>
+<div id="toast" hidden></div>
+<script type="module" src="js/shell.js"></script>
+</body>
+</html>

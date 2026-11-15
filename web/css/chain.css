@@ -1,0 +1,11 @@
+.chain .t td{height:22px;padding:0 7px}
+.chain .t th.mid,.chain .t td.mid{text-align:center;background:var(--raise)!important;font-weight:700;color:var(--tx);border-left:1px solid var(--line-2);border-right:1px solid var(--line-2);min-width:70px}
+.chain .t tr.atm td{border-top:1px solid var(--amber)}
+.chain .t td.itm{background-color:color-mix(in srgb,var(--tx) 4%,transparent)}
+.chain .t td.q{cursor:pointer}.chain .t td.q:hover{background-color:var(--acc-bg)!important}
+.chain .t td.pick{outline:1px solid var(--acc);outline-offset:-1px;background-color:var(--acc-bg)!important}
+.chain .t thead tr.side-h th{background:var(--panel);font-size:10px;color:var(--tx-2);text-align:center;height:24px;padding:4px}
+.chain .t thead tr.cols th{top:24px}
+.chain .t tbody tr:hover td{background-color:transparent}
+.chain .t tbody tr{cursor:default}
+.ed{border-radius:3px;padding:1px 4px}.ed.p{background:var(--up-bg);color:var(--up)}.ed.n{color:var(--down)}
