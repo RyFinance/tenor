@@ -6,12 +6,18 @@
 US names, fits every expiry's volatility smile, and shows what is cheap or rich against it: ranked hourly while the
 market is open, frozen every Monday, and scored against a random baseline.
 
+Run these commands from the Tenor repository directory. If you already cloned it inside `CCP`, start with `cd ~/CCP/tenor`.
+
 ```bash
-python3.12 -m venv .venv && .venv/bin/pip install -r requirements.txt
-.venv/bin/python -m tenor refresh               # download and fit everything (~20 s)
-.venv/bin/python -m tenor serve                 # http://127.0.0.1:8770
-.venv/bin/python tools/make_app.py --install    # Tenor.app in ~/Applications
+cd ~/CCP/tenor
+python3.12 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+.venv/bin/python -m tenor refresh
+.venv/bin/python tools/make_app.py --install
+.venv/bin/python -m tenor serve
 ```
+
+The refresh downloads and fits the data. The app is installed in `~/Applications`, and the server runs at http://127.0.0.1:8770 until you stop it with Control-C.
 
 ## Pages
 
